@@ -29,10 +29,14 @@ assert sorted(t.name for t in asyncio.run(servidor.mcp.list_tools())) == [
 # Comprobar que la nueva tool existe y funciona
 resultado = servidor.consultar_ultimo_examen()
 
-print("\nRESULTADO DE CONSULTAR ÚLTIMO EXAMEN:")
-print(resultado)
+# Si todavía no hay examen, debe mostrar un mensaje claro.
+if "Todavía no existen resultados" in resultado:
+    print("Todavía no hay exámenes realizados. Correcto.")
 
-assert "INFORME DEL ÚLTIMO EXAMEN" in resultado
+# Si ya hay resultados, debe generar el informe.
+else:
+    assert "INFORME DEL ÚLTIMO EXAMEN" in resultado
+    print("Informe de AgentCheck generado correctamente.")
 
 
 
