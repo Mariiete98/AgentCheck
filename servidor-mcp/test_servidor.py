@@ -24,7 +24,7 @@ def error(fn, *args, **kwargs):
 
 # Carga y lista las 4 tools
 assert sorted(t.name for t in asyncio.run(servidor.mcp.list_tools())) == [
-    "clasificar", "guardar_respuesta", "publicar_bandeja", "ver_bandeja"]
+    "clasificar", "consultar_ultimo_examen", "guardar_respuesta", "publicar_bandeja", "ver_bandeja"]
 
 # Al principio todo está sin clasificar
 assert len(servidor.ver_bandeja("nuevos").splitlines()) == 8

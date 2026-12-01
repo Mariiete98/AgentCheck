@@ -243,6 +243,97 @@ def publicar_bandeja() -> str:
 
 
 # ============================================================
+# TOOL 5: CONSULTAR EL ÚLTIMO EXAMEN DE AGENTCHECK
+# ============================================================
+
+@mcp.tool(name="consultar_ultimo_examen", description=(
+    "Consulta los resultados del último examen realizado por "
+    "AgentCheck a un chatbot. Lee resultados.csv y devuelve "
+    "el número de respuestas correctas, incorrectas e inventadas, "
+    "el porcentaje de errores y el coste económico total. "
+    "Úsala cuando se quiera conocer la calidad del chatbot "
+    "o el impacto económico de sus errores. "
+    "No realiza un examen nuevo ni llama a ninguna API de IA."
+))
+def consultar_ultimo_examen() -> str:
+
+    # Localizamos el archivo de resultados.
+    # Subimos desde servidor-mcp a la carpeta principal.
+    ruta = AQUI.parent / "datos" / "resultados.csv"
+
+    # Comprobamos que el archivo existe.
+    if not ruta.exists():
+        return (
+            "Todavía no existen resultados. "
+            "Ejecuta primero el examen desde AgentCheck."
+        )
+
+    try:
+        # Leemos los resultados del examen.
+        datos = pd.read_csv(ruta)
+
+        # Comprobamos que el CSV tiene las columnas necesarias.
+        columnas = [
+            "veredicto",
+            "coste_euros"
+        ]
+
+        for columna in columnas:
+            if columna not in datos.columns:
+                return f"Falta la columna {columna} en resultados.csv"
+
+        # Contamos las respuestas de cada tipo.
+        correctas = int(
+            (datos["veredicto"] == "correcta").sum()
+        )
+
+        incorrectas = int(
+            (datos["veredicto"] == "incorrecta").sum()
+        )
+
+        inventadas = int(
+            (datos["veredicto"] == "inventada").sum()
+        )
+
+        # Calculamos el número total de preguntas.
+        total = len(datos)
+
+        # Sumamos los errores.
+        errores = incorrectas + inventadas
+
+        # Calculamos el porcentaje de errores.
+        porcentaje = 0
+
+        if total > 0:
+            porcentaje = round((errores / total) * 100, 2)
+
+        # Sumamos el coste económico registrado.
+        costes = pd.to_numeric(
+            datos["coste_euros"],
+            errors="coerce"
+        ).fillna(0)
+
+        coste_total = round(
+            float(costes.sum()), 2
+        )
+
+        # Devolvemos el informe.
+        return (
+            "INFORME DEL ÚLTIMO EXAMEN DE AGENTCHECK\n"
+            f"Preguntas evaluadas: {total}\n"
+            f"Respuestas correctas: {correctas}\n"
+            f"Respuestas incorrectas: {incorrectas}\n"
+            f"Respuestas inventadas: {inventadas}\n"
+            f"Total de errores: {errores}\n"
+            f"Porcentaje de errores: {porcentaje}%\n"
+            f"Coste económico registrado: {coste_total} euros"
+        )
+
+    except Exception as error:
+        return f"No se pudieron leer los resultados: {error}"
+
+
+# ============================================================
 # RESOURCE: CONSULTAR UNA SOLICITUD
 # ============================================================
 
