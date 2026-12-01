@@ -68,18 +68,27 @@ def _guardar(mensajes: list[dict]) -> None:
     )
 
 
+
 def _mensaje(mensajes: list[dict], id: int) -> dict:
     """
     Busca una solicitud utilizando su identificador.
+    Si no existe, muestra los identificadores disponibles.
     """
     for m in mensajes:
         if m["id"] == id:
             return m
 
+    # Obtenemos los identificadores disponibles
+    ids_disponibles = ", ".join(
+        str(m["id"]) for m in mensajes
+    )
+
+    # Mostramos un error claro
     raise ValueError(
         f"No existe el mensaje {id}. "
-        "Comprueba el identificador en ver_bandeja."
+        f"Usa uno de estos ids: {ids_disponibles}"
     )
+
 
 
 def _estado(m: dict) -> str:
@@ -495,9 +504,9 @@ def _html(mensajes: list[dict]) -> str:
     """
 
     titulos = {
-        "nuevos": "Solicitudes nuevas",
-        "clasificados": "Solicitudes clasificadas",
-        "con_respuesta": "Solicitudes respondidas"
+        "nuevos": "Nuevos",
+        "clasificados": "Clasificados",
+        "con_respuesta": "Con respuesta"
     }
 
     columnas = ""
