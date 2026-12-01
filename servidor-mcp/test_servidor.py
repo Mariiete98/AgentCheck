@@ -29,7 +29,12 @@ assert sorted(t.name for t in asyncio.run(servidor.mcp.list_tools())) == [
 # Comprobar que la nueva tool existe y funciona
 resultado = servidor.consultar_ultimo_examen()
 
+print("\nRESULTADO DE CONSULTAR ÚLTIMO EXAMEN:")
+print(resultado)
+
 assert "INFORME DEL ÚLTIMO EXAMEN" in resultado
+
+
 
 # Al principio todo está sin clasificar
 assert len(servidor.ver_bandeja("nuevos").splitlines()) == 8
