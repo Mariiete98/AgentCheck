@@ -24,7 +24,7 @@ def error(fn, *args, **kwargs):
 
 # Carga y lista las 4 tools
 assert sorted(t.name for t in asyncio.run(servidor.mcp.list_tools())) == [
-    "clasificar", "consultar_ultimo_examen", "guardar_respuesta", "publicar_bandeja", "ver_bandeja"]
+    "buscar_docs", "clasificar", "consultar_ultimo_examen", "guardar_respuesta", "publicar_bandeja", "ver_bandeja"]
 
 # Comprobar que la nueva tool existe y funciona
 resultado = servidor.consultar_ultimo_examen()

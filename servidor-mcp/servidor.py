@@ -243,7 +243,43 @@ def publicar_bandeja() -> str:
 
 
 # ============================================================
-# TOOL 5: CONSULTAR EL ÚLTIMO EXAMEN DE AGENTCHECK
+# TOOL 5: BUSCAR EN EL MANUAL (RAG)
+# ============================================================
+
+@mcp.tool(name="buscar_docs", description=(
+    "Busca información en el manual del equipo usando RAG: "
+    "combina búsqueda por palabras y por significado. "
+    "Devuelve los fragmentos más relevantes con su cita (archivo#sección). "
+    "Úsala para consultar políticas, procedimientos o cualquier duda "
+    "sobre cómo funciona AgentCheck. "
+    "Si no hay documentación indexada o no encuentra nada, lo indica claramente."
+))
+def buscar_docs(
+    pregunta: Annotated[
+        str,
+        Field(description="Pregunta o término a buscar en el manual")
+    ]
+) -> str:
+    import sys
+    sys.path.insert(0, str(AQUI / "rag"))
+    from buscar import buscar
+
+    try:
+        trozos = buscar(pregunta)
+    except FileNotFoundError:
+        return (
+            "El índice del manual no existe todavía. "
+            "Ejecuta primero: uv run rag/indexar.py"
+        )
+
+    if not trozos:
+        return "No se ha encontrado información sobre eso en el manual."
+
+    return "\n\n---\n\n".join(f"[{t['cita']}]\n{t['texto']}" for t in trozos)
+
+
+# ============================================================
+# TOOL 6: CONSULTAR EL ÚLTIMO EXAMEN DE AGENTCHECK
 # ============================================================
 
 @mcp.tool(name="consultar_ultimo_examen", description=(
