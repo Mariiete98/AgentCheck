@@ -28,8 +28,28 @@ def trocear(texto: str, archivo: str) -> list[dict]:
     Devuelve una lista de dicts {"cita": "archivo#encabezado", "texto": "encabezado\ncuerpo"}.
     El texto de antes del primer encabezado va con el encabezado "inicio". Un encabezado sin cuerpo no da chunk.
     """
-    # Pedídsela a Claude Code con este docstring y comprobad con: uv run rag/test_trocear.py
-    raise NotImplementedError("Falta trocear(): pedídsela a Claude y pasad uv run rag/test_trocear.py")
+    if not texto:
+        return []
+
+    chunks = []
+    patron = re.compile(r'^#{1,6}\s+(.+)', re.MULTILINE)
+    encabezados = list(patron.finditer(texto))
+
+    # Texto antes del primer encabezado → chunk "inicio"
+    fin_intro = encabezados[0].start() if encabezados else len(texto)
+    cuerpo_intro = texto[:fin_intro].strip()
+    if cuerpo_intro:
+        chunks.append({"cita": f"{archivo}#inicio", "texto": cuerpo_intro})
+
+    for i, m in enumerate(encabezados):
+        titulo = m.group(1).strip()
+        inicio_cuerpo = m.end()
+        fin_cuerpo = encabezados[i + 1].start() if i + 1 < len(encabezados) else len(texto)
+        cuerpo = texto[inicio_cuerpo:fin_cuerpo].strip()
+        if cuerpo:
+            chunks.append({"cita": f"{archivo}#{titulo}", "texto": f"{titulo}\n{cuerpo}"})
+
+    return chunks
 
 
 def embeber(textos: list[str], tipo: str) -> list[list[float]]:
