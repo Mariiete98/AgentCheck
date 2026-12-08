@@ -28,9 +28,9 @@
     "fecha": "2026-11-24",
     "asunto": "Propuesta de colaboración",
     "texto": "Somos una consultora especializada en inteligencia artificial y queremos colaborar con AgentCheck para ofrecer auditorías de chatbots a nuestros clientes.",
-    "tipo": null,
+    "tipo": "colaboracion",
     "urgente": false,
-    "respuesta": null
+    "respuesta": "Hola equipo de ConsultorIA,\n\nMuchas gracias por vuestra propuesta. Nos parece una idea muy interesante: vuestra experiencia en consultoría de IA y la capacidad de AgentCheck para evaluar chatbots con objetividad y trazabilidad encajan muy bien.\n\nNos gustaría conoceros mejor y explorar juntos cómo podría funcionar esta colaboración. ¿Podríamos agendar una llamada corta esta semana o la siguiente?\n\nUn saludo,\nEl equipo de AgentCheck"
   },
   {
     "id": 4,

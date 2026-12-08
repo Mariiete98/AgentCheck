@@ -1,0 +1,13 @@
+{
+  "mcpServers": {
+    "startup": {
+      "type": "stdio",
+      "command": "uv",
+      "args": [
+        "run",
+        "servidor.py"
+      ],
+      "env": {}
+    }
+  }
+}
