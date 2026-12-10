@@ -35,7 +35,7 @@ else:
         }
         return colors.get(val, "")
 
-    styled = df.style.applymap(color_veredicto, subset=["veredicto"])
+    styled = df.style.map(color_veredicto, subset=["veredicto"])
     st.dataframe(styled, use_container_width=True)
 
     col1, col2, col3 = st.columns(3)
@@ -61,7 +61,7 @@ else:
 
         for idx, row in pendientes.iterrows():
             with st.expander(f"Pregunta {row['id']}: {row['pregunta'][:60]}..."):
-                st.write(f"**Respuesta chatbot:** {row['respuesta_chatbot']}")
+                st.text_area("Respuesta del chatbot:", value=str(row['respuesta_chatbot']), disabled=True, key=f"ta_{idx}")
                 st.write(f"**Veredicto IA:** {row['veredicto']} (confianza: {row['confianza']:.2f})")
                 st.write(f"**Motivo:** {row['motivo']}")
 
@@ -75,7 +75,8 @@ else:
                 )
 
                 if st.button("Guardar", key=f"btn_{idx}"):
-                    df.at[idx, "revision_humana"] = nueva
+                    df.at[idx, "veredicto"] = nueva
+                    df.at[idx, "revision_humana"] = "revisada"
                     df.to_csv("datos/resultados.csv", index=False)
                     st.success(f"Guardado: pregunta {row['id']} → {nueva}")
                     st.rerun()
