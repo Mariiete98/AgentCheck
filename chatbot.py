@@ -10,7 +10,7 @@ from dotenv import load_dotenv
 from openai import OpenAI
 
 # ── Configuración ──────────────────────────────────────────────────────────────
-MODELO_CHATBOT = "gemini-1.5-flash"
+MODELO_CHATBOT = "gemini-3-flash-preview"
 
 load_dotenv()
 _GEMINI_API_KEY = os.getenv("GEMINI_API_KEY")

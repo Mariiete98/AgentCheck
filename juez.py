@@ -10,7 +10,7 @@ from dotenv import load_dotenv
 from openai import OpenAI
 
 # ── Configuración ──────────────────────────────────────────────────────────────
-MODELO_JUEZ = "llama-3.3-70b-versatile"
+MODELO_JUEZ = "openai/gpt-oss-120b"
 
 load_dotenv()
 _GROQ_API_KEY = os.getenv("GROQ_API_KEY")
