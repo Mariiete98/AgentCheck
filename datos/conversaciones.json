@@ -3,5 +3,15 @@
     "pregunta": "Me puedes decir el precio de los garbanzos?",
     "respuesta": "El plato de espinacas con garbanzos tiene un precio de 8,50 €.",
     "timestamp": "2026-12-10T13:23:13.910885"
+  },
+  {
+    "pregunta": "cual es el plato de mayor prcio",
+    "respuesta": "El plato de mayor precio en nuestra carta es el **Pichón Asado**, con un coste de 19,00 €.",
+    "timestamp": "2026-12-10T13:39:32.800108"
+  },
+  {
+    "pregunta": "dime el menor precio",
+    "respuesta": "El artículo con el precio más bajo en nuestra carta es el **Pan con tomate**, por un valor de **4,50 €**.",
+    "timestamp": "2026-12-10T13:42:53.219262"
   }
 ]

@@ -187,3 +187,47 @@ Terminal 2: `streamlit run app.py` → se abre en http://localhost:8501
 5. Dashboard → 💰 Economía → mostrar el coste en euros de los errores
 6. Dashboard → 🤖 QA Tester → Modo Manual → preguntar "¿Abrís el lunes?" → ver el bug en directo
 7. Dashboard → 📧 Informe → generar y (opcionalmente) enviar el email
+
+---
+
+## Sesión 2026-12-10 — Oficina interactiva y correcciones finales
+
+### `pages/0_🏠_Oficina.py` — reescritura completa
+
+Sustituye la versión anterior (3 robots en escritorios separados) por una **sala de oficina literal vista de frente** con interacción entre robots al detectar un reporte.
+
+**Sala:** paredes oscuras, ventanas con ciudad iluminada, suelo cuadriculado, 3 luces de techo con haces, zócalo.
+
+**3 robots en sus mesas (idle: bobbing suave):**
+
+| Robot | Color | Mesa |
+|---|---|---|
+| Analizador | Verde | Monitor con cuadrícula DAFO (F/D/O/A) |
+| Conversación | Cian | Monitor con fragmentos de chat |
+| Económico | Rojo | Monitor con `€{coste_total}` leído de `resultados.csv` |
+
+**Secuencia de animación cuando llega un reporte** (se activa con botón o automáticamente si existe `datos/resultados.csv`, y se repite cada 8 s):
+
+1. Señal roja "NUEVO REPORTE" vuela por la sala de derecha a izquierda
+2. Globos de diálogo aparecen en los 3 robots
+3. Los robots caminan al centro (animación walking con vaivén)
+4. Se enciende proyector holográfico central con `€X · N fallos`
+5. Robot 3 (Económico) entra en modo **stressed**: tiembla, suelta vapor, ojos rápidos, barras del pecho parpadean
+6. Los robots señalan el holograma con los brazos
+7. Tras ~10 segundos vuelven a sus mesas y el ciclo se reinicia
+
+**Implementación:** HTML/CSS/JS puro incrustado con `st.components.v1.html(HTML, height=560)`. Python lee `resultados.csv` antes de generar el HTML e inyecta `coste_total` y `num_fallos` con f-string.
+
+### Corrección `datos/preguntas.csv`
+
+Línea 9 tenía `€18,00.` sin comillas → pandas lo leía como 6 campos y lanzaba `Error tokenizing data`. Corregido a `"€18,00."`.
+
+### Modelos de API actualizados (claves caducadas)
+
+| Archivo | Variable | Valor actual |
+|---|---|---|
+| `chatbot.py` | `MODELO_CHATBOT` | `gemini-3-flash-preview` |
+| `juez.py` | `MODELO_JUEZ` | `openai/gpt-oss-120b` |
+| `agentes/*.py` | `MODELO` | `gemini-3-flash-preview` |
+
+Los modelos anteriores (`gemini-2.0-flash`, `llama-3.3-70b-versatile`) devolvían 404 con las claves gratuitas actuales de este equipo.
