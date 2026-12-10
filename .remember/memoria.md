@@ -121,3 +121,69 @@ Requiere Gmail App Password (no la contraseña normal de Gmail):
 2. Ir a: Cuenta Google → Seguridad → Contraseñas de aplicación.
 3. Crear una para "Correo" → copiar la clave de 16 caracteres.
 4. Añadir al `.env`: `GMAIL_USER=tucuenta@gmail.com` y `GMAIL_APP_PASSWORD=xxxxxxxxxxxxxxxx`
+
+---
+
+## Sesión 2026-12-10 — Puesta en marcha y explicación de uso
+
+### Claves de API caducadas — cómo renovarlas gratis
+
+Las claves de prueba del hackatón caducan. Se pueden crear nuevas sin coste:
+
+- **Gemini** → aistudio.google.com → "Get API key" → "Create API key" → pegar en `.env` como `GEMINI_API_KEY=...`
+- **Groq** → console.groq.com → registrarse → "API Keys" → "Create API Key" → pegar como `GROQ_API_KEY=...`
+- **Gmail App Password** → opcional para la demo; si no está, el botón de email muestra un aviso en español sin romper nada.
+
+El `.env` va en la raíz del proyecto (`AgentCheck/.env`), NO dentro de `servidor-mcp/`. Son entornos separados.
+
+### Problema del entorno virtual de servidor-mcp
+
+El venv de `servidor-mcp/` NO tiene las librerías del dashboard (`openai`, `streamlit`, etc.).
+Si el prompt muestra `(servidor-mcp)`, hay que salir con `deactivate` antes de arrancar cualquier cosa del dashboard.
+
+Síntoma: `ModuleNotFoundError: No module named 'openai'` al ejecutar `servidor_web.py` o `app.py`.
+Solución: `deactivate` → `pip install -r requirements.txt` → volver a ejecutar.
+
+### Cómo instalar las dependencias (una sola vez)
+
+En una terminal sin el venv activado (sin `(servidor-mcp)` en el prompt), desde la raíz:
+```
+pip install -r requirements.txt
+```
+
+### Streamlit pide email al arrancar por primera vez
+
+Es un aviso de bienvenida opcional. Pulsar Enter sin escribir nada para continuar.
+
+### Cómo usar el chatbot del restaurante (vista del cliente)
+
+1. Terminal 1: `python restaurante/servidor_web.py` (dejarlo corriendo)
+2. Abrir `restaurante/index.html` en el navegador (doble clic o arrastrar al navegador)
+3. Aparece la web de La Huerta con un botón verde flotante abajo a la derecha
+4. Al hacer clic se abre el chat — el cliente escribe y el chatbot responde
+5. Preguntas para ver los bugs a propósito: "¿Abrís el lunes?" y "¿La paella tiene gluten?"
+
+Esto simula lo que vería un cliente real del restaurante.
+
+### Cómo usar el dashboard AgentCheck (vista del evaluador / startup)
+
+Terminal 2: `streamlit run app.py` → se abre en http://localhost:8501
+
+| Sección | Qué hace el evaluador |
+|---|---|
+| **Inicio** | Pulsa "▶ Evaluar chatbot" → AgentCheck lanza las 15 preguntas al chatbot, el juez las corrige y aparece la tabla coloreada (verde=bien, naranja=fallo, rojo=inventado). Las filas con baja confianza bajan a "Revisión humana" para que una persona decida. |
+| **🏢 Empresa** | Ver el análisis DAFO del restaurante vs competidores. Pulsa "🔄 Regenerar" para refrescarlo. |
+| **🤖 QA Tester** | Modo Automático: mismo botón de evaluar. Modo Manual: el evaluador chatea directamente con el chatbot para probar casos concretos que no están en el CSV. Las conversaciones se guardan. |
+| **💬 Conversación** | Después de chatear en modo manual, pulsa "🔍 Analizar" → Gemini detecta patrones, preguntas frecuentes y puntos débiles del chatbot. |
+| **💰 Economía** | Se carga sola. Muestra cuánto cuestan los fallos detectados en euros, con gráfico de barras por tipo de error. |
+| **📧 Informe** | Genera un resumen de texto → lo puedes revisar → pulsa "Enviar email" para mandarlo a tecnara.grupo07@gmail.com (requiere App Password configurado). |
+
+### Flujo completo de demo (5 minutos)
+
+1. Terminal 1: arrancar servidor del restaurante
+2. Abrir `restaurante/index.html` → mostrar el chatbot del restaurante al público
+3. Terminal 2: `streamlit run app.py`
+4. Dashboard → Inicio → "▶ Evaluar chatbot" → mostrar los fallos detectados
+5. Dashboard → 💰 Economía → mostrar el coste en euros de los errores
+6. Dashboard → 🤖 QA Tester → Modo Manual → preguntar "¿Abrís el lunes?" → ver el bug en directo
+7. Dashboard → 📧 Informe → generar y (opcionalmente) enviar el email
