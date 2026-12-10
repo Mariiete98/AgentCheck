@@ -7,7 +7,7 @@ import os
 from pathlib import Path
 
 from dotenv import load_dotenv
-from openai import OpenAI
+from openai import OpenAI, RateLimitError
 
 # ── Configuración ──────────────────────────────────────────────────────────────
 MODELO_CHATBOT = "gemini-3-flash-preview"
@@ -54,5 +54,8 @@ def responder(pregunta: str) -> str:
             ],
         )
         return respuesta.choices[0].message.content
+    except RateLimitError:
+        # Error 429: se ha gastado el límite gratuito de Gemini
+        return "Límite gratuito alcanzado, espera un minuto y vuelve a preguntar."
     except Exception as exc:
         return f"Error al conectar con el asistente: {exc}"

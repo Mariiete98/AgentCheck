@@ -18,7 +18,7 @@ const IAX = {
   servidor: "http://127.0.0.1:8787/preguntar",
 };
 
-// Pregunta al servidor del chat. Devuelve { texto, citas }: si citas está vacío, es un «no lo sé».
+// Pregunta al servidor del chat. Devuelve { texto, citas }; si algo falla, añade error: true.
 async function responder(pregunta) {
   try {
     const r = await fetch(IAX.servidor, {
@@ -34,7 +34,7 @@ async function responder(pregunta) {
     const texto = err instanceof TypeError
       ? "No puedo conectar con el asistente. Encended el servidor del chat: python restaurante/servidor_web.py"
       : `Algo ha fallado en el servidor del chat: ${err.message}`;
-    return { texto, citas: [] };
+    return { texto, citas: [], error: true };   // error: true → se pinta con borde de puntos
   }
 }
 
@@ -69,8 +69,18 @@ async function responder(pregunta) {
   panel.querySelector("h2").textContent = IAX.nombre;
   panel.querySelector(".iax-cabecera p").textContent = IAX.subtitulo;
 
+  // Convierte el Markdown básico del chatbot: «**texto**» en negrita y «* » al inicio de línea en «• ».
+  // Crea nodos en vez de usar innerHTML, así nadie puede colar HTML en el chat.
+  function conNegritas(texto) {
+    return texto
+      .replace(/^\s*\*\s+/gm, "• ")
+      .split(/\*\*(.+?)\*\*/g)   // las posiciones impares son lo que había entre ** y **
+      .map((trozo, i) => (i % 2 ? nuevo("b", { textContent: trozo }) : trozo));
+  }
+
   function pinta(clase, texto, citas = []) {
-    const m = nuevo("div", { className: `iax-msg ${clase}`, textContent: texto });
+    const m = nuevo("div", { className: `iax-msg ${clase}` });
+    m.append(...conNegritas(texto));
     if (citas.length) {
       const c = nuevo("div", { className: "iax-citas" });
       citas.forEach((t, i) => {
@@ -93,7 +103,8 @@ async function responder(pregunta) {
     espera.innerHTML = '<span class="iax-escribe" aria-label="Escribiendo"><i></i><i></i><i></i></span>';
     const r = await responder(texto);
     espera.remove();
-    pinta(r.citas.length ? "bot" : "bot nolose", r.texto, r.citas);
+    // El servidor no envía citas, así que solo los errores llevan el estilo «nolose»
+    pinta(r.error ? "bot nolose" : "bot", r.texto, r.citas);
   }
 
   pinta("bot", IAX.saludo);
