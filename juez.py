@@ -51,8 +51,16 @@ def juzgar(pregunta: str, respuesta: str, respuesta_correcta: str) -> dict:
         )
         texto = respuesta_api.choices[0].message.content
         datos = json.loads(texto)
+        # Validar que el JSON tenga las tres claves esperadas
+        if not all(k in datos for k in ["veredicto", "motivo", "confianza"]):
+            return {"veredicto": "error", "motivo": "El juez devolvió JSON incompleto", "confianza": 0.0}
         # Normalizar confianza a float por si el modelo devuelve string
         datos["confianza"] = float(datos.get("confianza", 0.5))
+        # Validar que el veredicto sea uno de los valores permitidos
+        if datos.get("veredicto") not in {"correcta", "incorrecta", "inventada"}:
+            datos["veredicto"] = "error"
+            datos["motivo"] = f"El juez devolvió veredicto inválido: {datos.get('veredicto')}"
+            datos["confianza"] = 0.0
         return datos
     except json.JSONDecodeError:
         return {"veredicto": "error", "motivo": "El juez no devolvió JSON válido", "confianza": 0.0}
