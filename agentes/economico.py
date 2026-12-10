@@ -22,7 +22,7 @@ def _cliente() -> OpenAI:
     )
 
 
-def calcular() -> tuple:
+def calcular() -> tuple[pd.DataFrame, str]:
     """
     Devuelve (DataFrame con columnas tipo_error/num_fallos/coste_unitario/coste_total,
               texto de interpretación en markdown).
