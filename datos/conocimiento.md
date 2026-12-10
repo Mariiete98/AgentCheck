@@ -24,7 +24,7 @@
 
 ### Platos Principales
 
-- **Paella Valenciana:** arroz bomba, conejo, judías verdes, aróz bomba, caldo con trazas de marisco. **Contiene gluten y marisco.** €18,00
+- **Paella Valenciana:** arroz bomba, conejo, judías verdes, caldo con trazas de marisco. **Contiene gluten y marisco.** €18,00
 - **Arroz a Banda:** arroz, caldo de pescado, pez espada, almeja, camarones. €16,50
 - **Fideuá:** fideos, sepia, langostino, aceite de oliva. €15,50
 - **Pichón Asado:** pichón, aceitunas, patatas paja, salsa de vino tinto. €19,00
