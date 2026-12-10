@@ -4,216 +4,418 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>🌿 La Huerta - Restaurante</title>
+
+  <!-- Fuentes de Google: Cormorant Garamond (títulos elegantes) e Inter (texto legible).
+       Si no hay internet, se usan las fuentes de respaldo de --serif y --sans. -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Inter:wght@400;500;600&display=swap">
+
   <style>
+    /* ===== Paleta «restaurante de autor»: fondo casi negro, texto crema y detalles dorados.
+       Se cambia todo desde aquí. ===== */
+    :root {
+      --fondo: #14110F;        /* fondo de la página */
+      --superficie: #1E1A17;   /* tarjetas y bloques */
+      --linea: #3A322B;        /* bordes finos */
+      --crema: #F3EBDD;        /* texto principal (alto contraste para el proyector) */
+      --suave: #CFC5B4;        /* texto secundario */
+      --dorado: #C9A35B;       /* acentos: precios, títulos pequeños, botones */
+      --serif: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+      --sans: "Inter", system-ui, "Segoe UI", Arial, sans-serif;
+    }
+
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; scroll-padding-top: 5rem; } /* el menú fijo no tapa el título al saltar */
 
     body {
-      font-family: Georgia, 'Times New Roman', serif;
-      color: #1a1a1a;
-      background: #fff;
-      line-height: 1.6;
+      font-family: var(--sans);
+      font-size: 1.05rem;
+      color: var(--crema);
+      background: var(--fondo);
+      line-height: 1.7;
     }
 
-    /* Cabecera */
-    header {
-      background: #2E7D32;
-      color: #fff;
-      padding: 1.5rem 2rem;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 1rem;
+    /* ===== Cabecera fija con menú ===== */
+    body > header { /* «body >»: solo la cabecera de la página, no la del chat */
+      position: sticky; top: 0; z-index: 10;
+      display: flex; align-items: center; justify-content: space-between;
+      flex-wrap: wrap; gap: 1rem;
+      padding: 1rem 2.5rem;
+      background: rgb(20 17 15 / .85);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--linea);
     }
-    header h1 { font-size: 1.8rem; font-weight: 700; letter-spacing: -.02em; }
-    header h1 span { font-size: 1.4rem; }
-    nav { display: flex; gap: 1.5rem; }
-    nav a { color: #fff; text-decoration: none; font-family: sans-serif; font-size: .9rem; opacity: .9; }
-    nav a:hover { opacity: 1; text-decoration: underline; }
+    .logo { font-family: var(--serif); font-size: 1.9rem; font-weight: 600; letter-spacing: .02em; color: var(--crema); text-decoration: none; }
+    .logo small { display: block; font-family: var(--sans); font-size: .72rem; letter-spacing: .3em; text-transform: uppercase; color: var(--dorado); margin-top: -.3rem; }
+    nav { display: flex; flex-wrap: wrap; gap: 1.5rem; }
+    nav a { color: var(--suave); text-decoration: none; font-size: .8rem; letter-spacing: .15em; text-transform: uppercase; }
+    nav a:hover, nav a:focus-visible { color: var(--dorado); }
 
-    /* Secciones */
-    section { padding: 3rem 2rem; max-width: 900px; margin: 0 auto; }
-    section + section { border-top: 1px solid #e8e8e8; }
-    h2 { font-size: 1.6rem; color: #2E7D32; margin-bottom: 1rem; }
-    h3 { font-size: 1.1rem; color: #1A4D1A; margin: 1.5rem 0 .5rem; }
-
-    /* Inicio */
-    .eslogan { font-size: 1.25rem; color: #2E7D32; font-style: italic; margin-bottom: .75rem; }
-    .bienvenida { max-width: 60ch; color: #444; font-size: 1rem; }
-    .foto-placeholder {
-      margin-top: 1.5rem;
-      width: 100%; max-width: 600px;
-      height: 220px;
-      background: linear-gradient(135deg, #A5D6A7, #2E7D32);
-      border-radius: .75rem;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      color: #fff;
-      font-family: sans-serif;
-      font-size: 1rem;
-      opacity: .8;
+    /* ===== Portada (Inicio): foto a pantalla completa con velo oscuro =====
+       Capas del fondo, de arriba abajo: velo, foto de Unsplash y degradado de respaldo
+       (si la foto no carga, se ve el degradado y no un hueco). */
+    #inicio {
+      min-height: min(85vh, 56rem); /* casi toda la pantalla, con tope en pantallas muy altas */
+      display: grid; place-content: center; text-align: center;
+      padding: 4rem 1.5rem;
+      background:
+        linear-gradient(rgb(20 17 15 / .55), rgb(20 17 15 / .9)),
+        url("https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=1800&q=70") center / cover,
+        linear-gradient(135deg, #3A2E22, var(--fondo));
     }
+    #inicio h1 { font-family: var(--serif); font-weight: 500; font-size: clamp(3rem, 8vw, 6rem); line-height: 1; }
+    .eslogan { font-family: var(--serif); font-style: italic; font-size: clamp(1.3rem, 2.5vw, 1.8rem); color: var(--dorado); margin: 1rem 0; }
+    .bienvenida { max-width: 55ch; margin: 0 auto; color: var(--suave); }
 
-    /* Carta */
-    .platos { list-style: none; display: grid; gap: .6rem; }
+    /* Botones: dorado relleno o solo borde */
+    .boton {
+      display: inline-block; margin-top: 2rem;
+      padding: .9rem 2rem;
+      font: 600 .8rem var(--sans); letter-spacing: .2em; text-transform: uppercase;
+      color: var(--fondo); background: var(--dorado);
+      border: 1px solid var(--dorado); border-radius: 0; cursor: pointer;
+      text-decoration: none;
+    }
+    .boton.borde { color: var(--dorado); background: transparent; margin-left: .75rem; }
+    .boton:hover { background: var(--crema); border-color: var(--crema); color: var(--fondo); }
+
+    /* ===== Secciones normales ===== */
+    /* «main» delante: así estos estilos no afectan al chat, que también usa section y h2 */
+    main section { padding: 6rem 2rem; max-width: 1000px; margin: 0 auto; }
+    .ancho { max-width: none; background: var(--superficie); } /* secciones con fondo de lado a lado */
+    .ancho > * { max-width: 1000px; margin-inline: auto; }
+    main h2 { font-family: var(--serif); font-weight: 500; font-size: clamp(2.2rem, 4vw, 3rem); line-height: 1.1; text-align: center; margin-bottom: 3rem; }
+    /* Línea dorada corta bajo cada título */
+    main h2::after { content: ""; display: block; width: 3rem; height: 1px; background: var(--dorado); margin: 1.25rem auto 0; }
+    h3 { font-family: var(--serif); font-weight: 500; font-style: italic; font-size: 1.6rem; color: var(--dorado); margin: 2.5rem 0 1rem; }
+
+    /* ===== Carta: cada plato es una fila con nombre, precio y descripción ===== */
+    .platos { list-style: none; display: grid; gap: 0; }
     .platos li {
-      display: flex;
-      justify-content: space-between;
-      align-items: baseline;
-      padding: .5rem .75rem;
-      border-radius: .4rem;
-      background: #F1F8E9;
-      font-size: .95rem;
-      flex-wrap: wrap;
-      gap: .25rem;
+      display: flex; justify-content: space-between; align-items: baseline;
+      flex-wrap: wrap; gap: .25rem 1rem;
+      padding: 1rem 0;
+      border-bottom: 1px solid var(--linea);
     }
-    .platos li .nombre { font-weight: 600; color: #1A4D1A; }
-    .platos li .desc { color: #555; font-size: .85rem; flex-basis: 100%; font-style: italic; }
-    .platos li .precio { font-weight: 700; color: #2E7D32; white-space: nowrap; }
+    .platos li .nombre { font-family: var(--serif); font-size: 1.35rem; font-weight: 600; }
+    .platos li .precio { font-weight: 600; color: var(--dorado); white-space: nowrap; }
+    .platos li .desc { color: var(--suave); font-size: .92rem; flex-basis: 100%; }
 
-    /* Contacto */
-    .contacto-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-      gap: 1.5rem;
-      margin-top: 1rem;
+    /* ===== Horarios: tabla sencilla ===== */
+    .horarios { width: 100%; max-width: 560px; margin: 0 auto; border-collapse: collapse; font-size: 1.1rem; }
+    .horarios th, .horarios td { padding: 1rem .5rem; border-bottom: 1px solid var(--linea); text-align: left; }
+    .horarios th { font-family: var(--serif); font-size: 1.35rem; font-weight: 600; }
+    .horarios td { text-align: right; color: var(--suave); }
+    .horarios .cerrado td { color: var(--dorado); font-style: italic; }
+
+    /* ===== Reservas: normas a la izquierda y formulario a la derecha ===== */
+    .reservas-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 3rem; }
+    .normas { list-style: none; display: grid; gap: 1rem; color: var(--suave); }
+    .normas li { padding-left: 1.5rem; position: relative; }
+    .normas li::before { content: "◆"; position: absolute; left: 0; color: var(--dorado); font-size: .7rem; top: .35rem; }
+    .normas strong { color: var(--crema); font-weight: 500; }
+
+    form.reserva { display: grid; gap: 1.25rem; }
+    .campo { display: grid; gap: .4rem; }
+    .campo label { font-size: .75rem; letter-spacing: .2em; text-transform: uppercase; color: var(--dorado); }
+    .campo input {
+      font: inherit; color: var(--crema); color-scheme: dark; /* calendario y reloj en modo oscuro */
+      background: var(--fondo); border: 1px solid var(--linea);
+      padding: .8rem 1rem;
     }
-    .dato { background: #F1F8E9; border-radius: .5rem; padding: 1rem 1.25rem; }
-    .dato strong { display: block; color: #1A4D1A; margin-bottom: .35rem; font-family: sans-serif; font-size: .85rem; text-transform: uppercase; letter-spacing: .05em; }
-    .dato p { font-family: sans-serif; font-size: .95rem; color: #333; }
+    .campo input:focus-visible { outline: 2px solid var(--dorado); outline-offset: 2px; }
+    /* Borde rojizo solo después de que el usuario toque el campo y lo deje mal */
+    .campo input:user-invalid { border-color: #E07A5F; }
+    .dos-campos { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+    form.reserva .boton { margin-top: .5rem; }
+    /* Mensaje que aparece al pulsar «Reservar» (es una demo, no se envía nada) */
+    .aviso-demo:not(:empty) { border-left: 2px solid var(--dorado); padding: .75rem 1rem; background: var(--fondo); color: var(--crema); }
 
-    /* Footer */
-    footer {
-      background: #1A4D1A;
-      color: #A5D6A7;
-      text-align: center;
-      padding: 1.25rem;
-      font-family: sans-serif;
-      font-size: .85rem;
+    /* ===== Opiniones: tarjetas con estrellas ===== */
+    .opiniones { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1.5rem; }
+    .opinion { background: var(--fondo); border: 1px solid var(--linea); padding: 2rem; display: grid; gap: 1rem; align-content: start; }
+    .estrellas { color: var(--dorado); letter-spacing: .2em; }
+    .opinion blockquote { font-family: var(--serif); font-style: italic; font-size: 1.3rem; line-height: 1.4; }
+    .opinion figcaption { font-size: .8rem; letter-spacing: .15em; text-transform: uppercase; color: var(--suave); }
+
+    /* ===== Historia: texto y foto del chef ===== */
+    .historia { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 3rem; align-items: center; margin-bottom: 4rem; }
+    .historia p { color: var(--suave); margin-bottom: 1rem; }
+    .historia p.firma { font-family: var(--serif); font-style: italic; font-size: 1.4rem; color: var(--dorado); }
+
+    /* ===== Fotos: el degradado de detrás se ve si la foto no carga ===== */
+    .foto { overflow: hidden; background: linear-gradient(135deg, #3A2E22, var(--superficie)); aspect-ratio: 4 / 3; }
+    .foto img { display: block; width: 100%; height: 100%; object-fit: cover; }
+    .galeria { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1rem; } /* 3 columnas en pantalla grande */
+
+    /* ===== Contacto ===== */
+    .contacto-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1.5rem; text-align: center; }
+    .dato strong { display: block; color: var(--dorado); margin-bottom: .5rem; font-size: .75rem; font-weight: 500; text-transform: uppercase; letter-spacing: .2em; }
+    .dato p { color: var(--suave); }
+
+    /* ===== Pie ===== */
+    footer { text-align: center; padding: 2rem; font-size: .85rem; color: var(--suave); border-top: 1px solid var(--linea); }
+
+    /* ===== Animaciones (solo si el usuario no ha pedido «reducir movimiento») ===== */
+    @media (prefers-reduced-motion: no-preference) {
+      /* Respuesta suave al pasar el ratón por botones, tarjetas y fotos */
+      .boton, nav a { transition: background .3s, color .3s, border-color .3s; }
+      .opinion { transition: transform .4s, border-color .4s; }
+      .opinion:hover { transform: translateY(-4px); border-color: var(--dorado); }
+      .foto img { transition: transform .8s; }
+      .foto:hover img { transform: scale(1.06); }
+
+      /* Fundido al hacer scroll: cada bloque aparece mientras entra en pantalla.
+         Solo en navegadores que lo soportan; en el resto, el contenido se ve sin animación. */
+      @supports ((animation-timeline: view()) and (animation-range: entry)) {
+        @keyframes aparece { from { opacity: 0; transform: translateY(2rem); } }
+        .revela {
+          animation: aparece auto ease-out backwards;
+          animation-timeline: view();          /* va después de «animation» para que no se borre */
+          animation-range: entry 0% entry 80%;
+        }
+      }
     }
 
     @media (max-width: 600px) {
-      header { flex-direction: column; align-items: flex-start; }
-      nav { flex-wrap: wrap; gap: .75rem; }
-      section { padding: 2rem 1.25rem; }
+      body > header { padding: 1rem 1.25rem; }
+      nav { gap: .9rem; }
+      main section { padding: 4rem 1.25rem; }
+      .boton.borde { margin-left: 0; }
     }
   </style>
 </head>
 <body>
 
   <header>
-    <h1><span>🌿</span> La Huerta</h1>
-    <nav>
-      <a href="#inicio">Inicio</a>
+    <a class="logo" href="#inicio">La Huerta <small>Restaurante · Valencia</small></a>
+    <nav aria-label="Secciones">
       <a href="#carta">Carta</a>
+      <a href="#horarios">Horarios</a>
+      <a href="#reservas">Reservas</a>
+      <a href="#opiniones">Opiniones</a>
+      <a href="#historia">Historia</a>
       <a href="#contacto">Contacto</a>
     </nav>
   </header>
 
-  <!-- INICIO -->
-  <section id="inicio">
-    <p class="eslogan">Cocina valenciana de producto, en el corazón de la ciudad.</p>
-    <p class="bienvenida">
-      Bienvenidos a La Huerta, donde cada plato nace de los mejores ingredientes de la huerta valenciana.
-      Paellas, arroces y tapas elaboradas con cariño, para que cada visita sea una experiencia que recordéis.
-    </p>
-    <div class="foto-placeholder">📷 Foto del restaurante</div>
-  </section>
-
-  <!-- CARTA -->
-  <section id="carta">
-    <h2>Nuestra Carta</h2>
-
-    <h3>Entrantes</h3>
-    <ul class="platos">
-      <li>
-        <span class="nombre">Espinacas con garbanzos</span>
-        <span class="precio">8,50 €</span>
-        <span class="desc">Espinacas frescas, garbanzos cocidos, ajo laminado.</span>
-      </li>
-      <li>
-        <span class="nombre">Tabla de quesos locales</span>
-        <span class="precio">12,00 €</span>
-        <span class="desc">Selección de quesos de la región de Valencia.</span>
-      </li>
-      <li>
-        <span class="nombre">Pan con tomate</span>
-        <span class="precio">4,50 €</span>
-        <span class="desc">Pan casero, tomate maduro, aceite de oliva virgen.</span>
-      </li>
-    </ul>
-
-    <h3>Platos Principales</h3>
-    <ul class="platos">
-      <li>
-        <span class="nombre">Paella Valenciana</span>
-        <span class="precio">18,00 €</span>
-        <span class="desc">Arroz bomba, conejo, judías verdes, caldo con trazas de marisco. Contiene gluten y marisco.</span>
-      </li>
-      <li>
-        <span class="nombre">Arroz a Banda</span>
-        <span class="precio">16,50 €</span>
-        <span class="desc">Arroz, caldo de pescado, pez espada, almeja, camarones.</span>
-      </li>
-      <li>
-        <span class="nombre">Fideuá</span>
-        <span class="precio">15,50 €</span>
-        <span class="desc">Fideos, sepia, langostino, aceite de oliva. Contiene gluten y marisco.</span>
-      </li>
-      <li>
-        <span class="nombre">Pichón Asado</span>
-        <span class="precio">19,00 €</span>
-        <span class="desc">Pichón, aceitunas, patatas paja, salsa de vino tinto.</span>
-      </li>
-      <li>
-        <span class="nombre">Bacalao a la Sal</span>
-        <span class="precio">17,00 €</span>
-        <span class="desc">Bacalao desalado, papa, pimentón.</span>
-      </li>
-    </ul>
-
-    <h3>Postres</h3>
-    <ul class="platos">
-      <li>
-        <span class="nombre">Esferificación de Horchata</span>
-        <span class="precio">7,50 €</span>
-        <span class="desc">Horchata de chufa, aire de vainilla, esfera de chocolate.</span>
-      </li>
-      <li>
-        <span class="nombre">Flan Casero</span>
-        <span class="precio">6,00 €</span>
-        <span class="desc">Flan tradicional, caramelo, nata montada.</span>
-      </li>
-    </ul>
-  </section>
-
-  <!-- CONTACTO -->
-  <section id="contacto">
-    <h2>Contacto y Horarios</h2>
-    <div class="contacto-grid">
-      <div class="dato">
-        <strong>Horario</strong>
-        <p>Lunes: cerrado<br>Martes–Domingo: 13:00–16:00 y 20:00–23:30</p>
+  <main>
+    <!-- INICIO (portada) -->
+    <section id="inicio" class="ancho">
+      <div>
+        <h1>La Huerta</h1>
+        <p class="eslogan">Cocina valenciana de producto, en el corazón de la ciudad.</p>
+        <p class="bienvenida">
+          Bienvenidos a La Huerta, donde cada plato nace de los mejores ingredientes de la huerta valenciana.
+          Paellas, arroces y tapas elaboradas con cariño, para que cada visita sea una experiencia que recordéis.
+        </p>
+        <a class="boton" href="#carta">Ver la carta</a>
+        <a class="boton borde" href="#reservas">Reservar mesa</a>
       </div>
-      <div class="dato">
-        <strong>Dirección</strong>
-        <p>Calle de las Flores 42, Planta Baja<br>46001 Valencia</p>
+    </section>
+
+    <!-- CARTA (datos copiados de datos/conocimiento.md) -->
+    <section id="carta">
+      <h2 class="revela">Nuestra Carta</h2>
+
+      <h3>Entrantes</h3>
+      <ul class="platos revela">
+        <li>
+          <span class="nombre">Espinacas con garbanzos</span>
+          <span class="precio">8,50 €</span>
+          <span class="desc">Espinacas frescas, garbanzos cocidos, ajo laminado.</span>
+        </li>
+        <li>
+          <span class="nombre">Tabla de quesos locales</span>
+          <span class="precio">12,00 €</span>
+          <span class="desc">Selección de quesos de la región de Valencia.</span>
+        </li>
+        <li>
+          <span class="nombre">Pan con tomate</span>
+          <span class="precio">4,50 €</span>
+          <span class="desc">Pan casero, tomate maduro, aceite de oliva virgen.</span>
+        </li>
+      </ul>
+
+      <h3>Platos Principales</h3>
+      <ul class="platos revela">
+        <li>
+          <span class="nombre">Paella Valenciana</span>
+          <span class="precio">18,00 €</span>
+          <span class="desc">Arroz bomba, conejo, judías verdes, caldo con trazas de marisco. Contiene gluten y marisco.</span>
+        </li>
+        <li>
+          <span class="nombre">Arroz a Banda</span>
+          <span class="precio">16,50 €</span>
+          <span class="desc">Arroz, caldo de pescado, pez espada, almeja, camarones.</span>
+        </li>
+        <li>
+          <span class="nombre">Fideuá</span>
+          <span class="precio">15,50 €</span>
+          <span class="desc">Fideos, sepia, langostino, aceite de oliva. Contiene gluten y marisco.</span>
+        </li>
+        <li>
+          <span class="nombre">Pichón Asado</span>
+          <span class="precio">19,00 €</span>
+          <span class="desc">Pichón, aceitunas, patatas paja, salsa de vino tinto.</span>
+        </li>
+        <li>
+          <span class="nombre">Bacalao a la Sal</span>
+          <span class="precio">17,00 €</span>
+          <span class="desc">Bacalao desalado, papa, pimentón.</span>
+        </li>
+      </ul>
+
+      <h3>Postres</h3>
+      <ul class="platos revela">
+        <li>
+          <span class="nombre">Esferificación de Horchata</span>
+          <span class="precio">7,50 €</span>
+          <span class="desc">Horchata de chufa, aire de vainilla, esfera de chocolate.</span>
+        </li>
+        <li>
+          <span class="nombre">Flan Casero</span>
+          <span class="precio">6,00 €</span>
+          <span class="desc">Flan tradicional, caramelo, nata montada.</span>
+        </li>
+      </ul>
+    </section>
+
+    <!-- HORARIOS (copiados de datos/conocimiento.md) -->
+    <section id="horarios" class="ancho">
+      <h2 class="revela">Horarios</h2>
+      <table class="horarios revela">
+        <caption hidden>Horario de apertura</caption>
+        <tr class="cerrado"><th scope="row">Lunes</th><td>Cerrado</td></tr>
+        <tr><th scope="row">Martes a Domingo · comida</th><td>13:00–16:00</td></tr>
+        <tr><th scope="row">Martes a Domingo · cena</th><td>20:00–23:30</td></tr>
+        <tr><th scope="row">Festivos</th><td>Consultar disponibilidad</td></tr>
+      </table>
+    </section>
+
+    <!-- RESERVAS: normas de conocimiento.md + formulario de demostración (no envía nada) -->
+    <section id="reservas">
+      <h2 class="revela">Reservas</h2>
+      <div class="reservas-grid">
+        <ul class="normas revela">
+          <li><strong>Reserva por teléfono o email</strong> con al menos 24 horas de antelación.</li>
+          <li><strong>De 2 a 10 personas</strong> por mesa en el interior y hasta 6 en la terraza.</li>
+          <li><strong>Cancelaciones</strong> con un mínimo de 12 horas de antelación.</li>
+          <li><strong>Menú degustación</strong> para grupos a partir de 6 personas.</li>
+        </ul>
+
+        <form class="reserva revela">
+          <div class="campo">
+            <label for="r-nombre">Nombre</label>
+            <input id="r-nombre" name="nombre" autocomplete="name" required>
+          </div>
+          <div class="dos-campos">
+            <div class="campo">
+              <label for="r-fecha">Fecha</label>
+              <input id="r-fecha" name="fecha" type="date" required>
+            </div>
+            <div class="campo">
+              <label for="r-hora">Hora</label>
+              <input id="r-hora" name="hora" type="time" required>
+            </div>
+          </div>
+          <div class="campo">
+            <label for="r-personas">Personas</label>
+            <input id="r-personas" name="personas" type="number" min="2" max="10" value="2" required>
+          </div>
+          <button class="boton" type="submit">Reservar</button>
+          <!-- role="status": los lectores de pantalla leen el mensaje cuando aparece -->
+          <p class="aviso-demo" role="status"></p>
+        </form>
       </div>
-      <div class="dato">
-        <strong>Teléfono</strong>
-        <p>+34 963 15 42 87</p>
+    </section>
+
+    <!-- OPINIONES (clientes ficticios) -->
+    <section id="opiniones" class="ancho">
+      <h2 class="revela">Opiniones</h2>
+      <div class="opiniones">
+        <figure class="opinion revela">
+          <p class="estrellas" role="img" aria-label="5 de 5 estrellas">★★★★★</p>
+          <blockquote>«La paella valenciana es de las mejores que he probado. Se nota el producto.»</blockquote>
+          <figcaption>Lucía · Valencia</figcaption>
+        </figure>
+        <figure class="opinion revela">
+          <p class="estrellas" role="img" aria-label="5 de 5 estrellas">★★★★★</p>
+          <blockquote>«Fuimos ocho para el menú degustación y la esferificación de horchata nos dejó sin palabras.»</blockquote>
+          <figcaption>Andrés · Madrid</figcaption>
+        </figure>
+        <figure class="opinion revela">
+          <p class="estrellas" role="img" aria-label="4 de 5 estrellas">★★★★☆</p>
+          <blockquote>«Cenar en la terraza en septiembre es una maravilla. El pichón, espectacular.»</blockquote>
+          <figcaption>Marta · Alicante</figcaption>
+        </figure>
       </div>
-      <div class="dato">
-        <strong>Reservas</strong>
-        <p>reservas@lahuerta.es<br>WhatsApp: +34 666 55 44 33</p>
+    </section>
+
+    <!-- HISTORIA Y GALERÍA (texto ficticio; fotos de Unsplash) -->
+    <section id="historia">
+      <h2 class="revela">Nuestra Historia</h2>
+      <div class="historia">
+        <div class="revela">
+          <p>
+            La Huerta nace de una idea sencilla: llevar a la mesa lo mejor de los campos que rodean Valencia,
+            tratado con respeto y con la técnica de la cocina de autor.
+          </p>
+          <p>
+            Nuestra chef, Marina Soler, creció entre arrozales y mercados. Cada mañana elige el producto
+            de temporada y reinterpreta los sabores de siempre, de la paella al postre de horchata.
+          </p>
+          <p class="firma">— Marina Soler, chef</p>
+        </div>
+        <div class="foto revela">
+          <img src="https://images.unsplash.com/photo-1551218808-94e220e084d2?w=900&q=70" alt="Una cocinera corta verduras frescas sobre una tabla" loading="lazy" onerror="this.hidden = true">
+        </div>
       </div>
-    </div>
-  </section>
+
+      <div class="galeria">
+        <div class="foto revela"><img src="https://images.unsplash.com/photo-1534080564583-6be75777b70a?w=600&q=70" alt="Paella recién hecha en su paellera" loading="lazy" onerror="this.hidden = true"></div>
+        <div class="foto revela"><img src="https://images.unsplash.com/photo-1515443961218-a51367888e4b?w=600&q=70" alt="Arroz con marisco y limón" loading="lazy" onerror="this.hidden = true"></div>
+        <div class="foto revela"><img src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=600&q=70" alt="Platos de carne y verduras vistos desde arriba" loading="lazy" onerror="this.hidden = true"></div>
+        <div class="foto revela"><img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=600&q=70" alt="Comedor con luz tenue y mesas preparadas" loading="lazy" onerror="this.hidden = true"></div>
+        <div class="foto revela"><img src="https://images.unsplash.com/photo-1559339352-11d035aa65de?w=600&q=70" alt="Terraza con mesas al aire libre" loading="lazy" onerror="this.hidden = true"></div>
+        <div class="foto revela"><img src="https://images.unsplash.com/photo-1555396273-367ea4eb4db5?w=600&q=70" alt="Sala del restaurante llena de luz" loading="lazy" onerror="this.hidden = true"></div>
+      </div>
+    </section>
+
+    <!-- CONTACTO (copiado de datos/conocimiento.md) -->
+    <section id="contacto" class="ancho">
+      <h2 class="revela">Contacto</h2>
+      <div class="contacto-grid revela">
+        <div class="dato">
+          <strong>Dirección</strong>
+          <p>Calle de las Flores 42, Planta Baja<br>46001 Valencia</p>
+        </div>
+        <div class="dato">
+          <strong>Teléfono</strong>
+          <p>+34 963 15 42 87</p>
+        </div>
+        <div class="dato">
+          <strong>Reservas</strong>
+          <p>reservas@lahuerta.es<br>WhatsApp: +34 666 55 44 33</p>
+        </div>
+      </div>
+    </section>
+  </main>
 
   <footer>
     &copy; 2024 La Huerta · Restaurante Valenciano · Calle de las Flores 42, Valencia
   </footer>
+
+  <script>
+    // Formulario de reservas de demostración: no envía nada, solo muestra un aviso.
+    // El navegador comprueba antes los campos obligatorios (required, min, max).
+    document.querySelector("form.reserva").addEventListener("submit", (e) => {
+      e.preventDefault();
+      e.target.querySelector(".aviso-demo").textContent =
+        "Esto es una demo: usa el chat para consultar disponibilidad";
+    });
+  </script>
 
   <link rel="stylesheet" href="chatbot.css">
   <script src="chatbot.js" defer></script>
