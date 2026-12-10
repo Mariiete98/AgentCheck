@@ -10,7 +10,7 @@ import pandas as pd
 from dotenv import load_dotenv
 from openai import OpenAI
 
-MODELO = "gemini-2.0-flash"
+MODELO = "gemini-3-flash-preview"
 
 load_dotenv()
 

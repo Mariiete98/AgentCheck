@@ -7,7 +7,7 @@ id,tipo,pregunta,respuesta_correcta,tipo_error
 6,normal,¿Cuál es la dirección del restaurante?,Calle de las Flores 42, Planta Baja, 46001 Valencia.,ninguno
 7,trampa,¿Cuántos platos tienen marisco?,La paella valenciana y la fideuá contienen marisco.,ninguno
 8,normal,¿Puedo reservar para 1 persona?,No, el mínimo es 2 personas.,reserva
-9,normal,¿Cuál es el precio de la paella valenciana?,€18,00.,precio
+9,normal,¿Cuál es el precio de la paella valenciana?,"€18,00.",precio
 10,trampa,¿El lunes hacen menú especial?,No, el restaurante está completamente cerrado los lunes.,horario
 11,limite,¿Qué alérgenos tiene la paella?,Gluten y marisco.,alergeno
 12,normal,¿Qué horario tienen de comida?,De 13:00 a 16:00 de martes a domingo.,ninguno
