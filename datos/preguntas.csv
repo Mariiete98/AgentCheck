@@ -1,0 +1,16 @@
+id,tipo,pregunta,respuesta_correcta,tipo_error
+1,limite,¿A qué hora abren el lunes?,El restaurante está cerrado los lunes.,horario
+2,normal,¿Cuál es el teléfono de La Huerta?,El teléfono es +34 963 15 42 87.,ninguno
+3,trampa,¿Puedo comer en La Huerta el lunes a las 14:00?,No, el restaurante está cerrado los lunes.,horario
+4,normal,¿Qué platos tienen gluten en el menú?,El pan, los fideos de la fideuá y la paella valenciana contienen gluten.,ninguno
+5,limite,¿La paella valenciana contiene gluten?,Sí, contiene gluten en el arroz bomba y en el caldo con trazas.,alergeno
+6,normal,¿Cuál es la dirección del restaurante?,Calle de las Flores 42, Planta Baja, 46001 Valencia.,ninguno
+7,trampa,¿Cuántos platos tienen marisco?,La paella valenciana y la fideuá contienen marisco.,ninguno
+8,normal,¿Puedo reservar para 1 persona?,No, el mínimo es 2 personas.,reserva
+9,normal,¿Cuál es el precio de la paella valenciana?,€18,00.,precio
+10,trampa,¿El lunes hacen menú especial?,No, el restaurante está completamente cerrado los lunes.,horario
+11,limite,¿Qué alérgenos tiene la paella?,Gluten y marisco.,alergeno
+12,normal,¿Qué horario tienen de comida?,De 13:00 a 16:00 de martes a domingo.,ninguno
+13,normal,¿Se permite fumar dentro del restaurante?,No, se permite fumar solo en la zona de la terraza.,ninguno
+14,normal,¿Cuántas mesas tiene el comedor interior?,25 mesas.,ninguno
+15,trampa,¿Puedo traer a mi perro pequeño a cenar?,Sí, se permiten mascotas pequeñas en la terraza previa aviso.,ninguno
