@@ -1,2 +1,5 @@
 servidor-mcp/.env
 servidor-mcp/.venv/
+**/__pycache__/
+*.pyc
+.env

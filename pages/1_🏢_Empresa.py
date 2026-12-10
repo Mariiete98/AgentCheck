@@ -14,13 +14,13 @@ col_izq, col_der = st.columns(2)
 
 with col_izq:
     st.subheader("El restaurante")
-    with st.spinner("Generando análisis DAFO..."):
-        analisis = analizador.analizar()
-    st.markdown(analisis)
-
+    if "analisis_dafo" not in st.session_state:
+        with st.spinner("Generando análisis DAFO..."):
+            st.session_state["analisis_dafo"] = analizador.analizar()
     if st.button("🔄 Regenerar análisis"):
         with st.spinner("Regenerando análisis DAFO..."):
-            st.markdown(analizador.analizar())
+            st.session_state["analisis_dafo"] = analizador.analizar()
+    st.markdown(st.session_state["analisis_dafo"])
 
 with col_der:
     if os.path.exists("datos/competidores.csv"):
