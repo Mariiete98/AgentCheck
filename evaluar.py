@@ -35,6 +35,7 @@ def evaluar() -> None:
                 "motivo": str(exc)[:200],
                 "confianza": 0.0,
                 "revision_humana": "pendiente",
+                "tipo_error": tipo_error,
                 "coste_euros": 0,
             })
             continue
@@ -42,8 +43,8 @@ def evaluar() -> None:
         veredicto = resultado["veredicto"]
         confianza = float(resultado.get("confianza", 0.0))
 
-        # Coste: 0 si es correcta o error, si no buscar por tipo_error
-        if veredicto == "correcta":
+        # Coste: 0 si es correcta o error de API, si no buscar por tipo_error
+        if veredicto in ("correcta", "error"):
             coste = 0
         else:
             coste = costes.get(tipo_error, 0)
@@ -56,6 +57,7 @@ def evaluar() -> None:
             "motivo": resultado.get("motivo", ""),
             "confianza": confianza,
             "revision_humana": "" if confianza >= 0.7 else "pendiente",
+            "tipo_error": tipo_error,
             "coste_euros": coste,
         })
 
