@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>🌿 La Huerta - Restaurante</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: Georgia, 'Times New Roman', serif;
+      color: #1a1a1a;
+      background: #fff;
+      line-height: 1.6;
+    }
+
+    /* Cabecera */
+    header {
+      background: #2E7D32;
+      color: #fff;
+      padding: 1.5rem 2rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+    header h1 { font-size: 1.8rem; font-weight: 700; letter-spacing: -.02em; }
+    header h1 span { font-size: 1.4rem; }
+    nav { display: flex; gap: 1.5rem; }
+    nav a { color: #fff; text-decoration: none; font-family: sans-serif; font-size: .9rem; opacity: .9; }
+    nav a:hover { opacity: 1; text-decoration: underline; }
+
+    /* Secciones */
+    section { padding: 3rem 2rem; max-width: 900px; margin: 0 auto; }
+    section + section { border-top: 1px solid #e8e8e8; }
+    h2 { font-size: 1.6rem; color: #2E7D32; margin-bottom: 1rem; }
+    h3 { font-size: 1.1rem; color: #1A4D1A; margin: 1.5rem 0 .5rem; }
+
+    /* Inicio */
+    .eslogan { font-size: 1.25rem; color: #2E7D32; font-style: italic; margin-bottom: .75rem; }
+    .bienvenida { max-width: 60ch; color: #444; font-size: 1rem; }
+    .foto-placeholder {
+      margin-top: 1.5rem;
+      width: 100%; max-width: 600px;
+      height: 220px;
+      background: linear-gradient(135deg, #A5D6A7, #2E7D32);
+      border-radius: .75rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      font-family: sans-serif;
+      font-size: 1rem;
+      opacity: .8;
+    }
+
+    /* Carta */
+    .platos { list-style: none; display: grid; gap: .6rem; }
+    .platos li {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      padding: .5rem .75rem;
+      border-radius: .4rem;
+      background: #F1F8E9;
+      font-size: .95rem;
+      flex-wrap: wrap;
+      gap: .25rem;
+    }
+    .platos li .nombre { font-weight: 600; color: #1A4D1A; }
+    .platos li .desc { color: #555; font-size: .85rem; flex-basis: 100%; font-style: italic; }
+    .platos li .precio { font-weight: 700; color: #2E7D32; white-space: nowrap; }
+
+    /* Contacto */
+    .contacto-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 1.5rem;
+      margin-top: 1rem;
+    }
+    .dato { background: #F1F8E9; border-radius: .5rem; padding: 1rem 1.25rem; }
+    .dato strong { display: block; color: #1A4D1A; margin-bottom: .35rem; font-family: sans-serif; font-size: .85rem; text-transform: uppercase; letter-spacing: .05em; }
+    .dato p { font-family: sans-serif; font-size: .95rem; color: #333; }
+
+    /* Footer */
+    footer {
+      background: #1A4D1A;
+      color: #A5D6A7;
+      text-align: center;
+      padding: 1.25rem;
+      font-family: sans-serif;
+      font-size: .85rem;
+    }
+
+    @media (max-width: 600px) {
+      header { flex-direction: column; align-items: flex-start; }
+      nav { flex-wrap: wrap; gap: .75rem; }
+      section { padding: 2rem 1.25rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1><span>🌿</span> La Huerta</h1>
+    <nav>
+      <a href="#inicio">Inicio</a>
+      <a href="#carta">Carta</a>
+      <a href="#contacto">Contacto</a>
+    </nav>
+  </header>
+
+  <!-- INICIO -->
+  <section id="inicio">
+    <p class="eslogan">Cocina valenciana de producto, en el corazón de la ciudad.</p>
+    <p class="bienvenida">
+      Bienvenidos a La Huerta, donde cada plato nace de los mejores ingredientes de la huerta valenciana.
+      Paellas, arroces y tapas elaboradas con cariño, para que cada visita sea una experiencia que recordéis.
+    </p>
+    <div class="foto-placeholder">📷 Foto del restaurante</div>
+  </section>
+
+  <!-- CARTA -->
+  <section id="carta">
+    <h2>Nuestra Carta</h2>
+
+    <h3>Entrantes</h3>
+    <ul class="platos">
+      <li>
+        <span class="nombre">Espinacas con garbanzos</span>
+        <span class="precio">8,50 €</span>
+        <span class="desc">Espinacas frescas, garbanzos cocidos, ajo laminado.</span>
+      </li>
+      <li>
+        <span class="nombre">Tabla de quesos locales</span>
+        <span class="precio">12,00 €</span>
+        <span class="desc">Selección de quesos de la región de Valencia.</span>
+      </li>
+      <li>
+        <span class="nombre">Pan con tomate</span>
+        <span class="precio">4,50 €</span>
+        <span class="desc">Pan casero, tomate maduro, aceite de oliva virgen.</span>
+      </li>
+    </ul>
+
+    <h3>Platos Principales</h3>
+    <ul class="platos">
+      <li>
+        <span class="nombre">Paella Valenciana</span>
+        <span class="precio">18,00 €</span>
+        <span class="desc">Arroz bomba, conejo, judías verdes, caldo con trazas de marisco. Contiene gluten y marisco.</span>
+      </li>
+      <li>
+        <span class="nombre">Arroz a Banda</span>
+        <span class="precio">16,50 €</span>
+        <span class="desc">Arroz, caldo de pescado, pez espada, almeja, camarones.</span>
+      </li>
+      <li>
+        <span class="nombre">Fideuá</span>
+        <span class="precio">15,50 €</span>
+        <span class="desc">Fideos, sepia, langostino, aceite de oliva. Contiene gluten y marisco.</span>
+      </li>
+      <li>
+        <span class="nombre">Pichón Asado</span>
+        <span class="precio">19,00 €</span>
+        <span class="desc">Pichón, aceitunas, patatas paja, salsa de vino tinto.</span>
+      </li>
+      <li>
+        <span class="nombre">Bacalao a la Sal</span>
+        <span class="precio">17,00 €</span>
+        <span class="desc">Bacalao desalado, papa, pimentón.</span>
+      </li>
+    </ul>
+
+    <h3>Postres</h3>
+    <ul class="platos">
+      <li>
+        <span class="nombre">Esferificación de Horchata</span>
+        <span class="precio">7,50 €</span>
+        <span class="desc">Horchata de chufa, aire de vainilla, esfera de chocolate.</span>
+      </li>
+      <li>
+        <span class="nombre">Flan Casero</span>
+        <span class="precio">6,00 €</span>
+        <span class="desc">Flan tradicional, caramelo, nata montada.</span>
+      </li>
+    </ul>
+  </section>
+
+  <!-- CONTACTO -->
+  <section id="contacto">
+    <h2>Contacto y Horarios</h2>
+    <div class="contacto-grid">
+      <div class="dato">
+        <strong>Horario</strong>
+        <p>Lunes: cerrado<br>Martes–Domingo: 13:00–16:00 y 20:00–23:30</p>
+      </div>
+      <div class="dato">
+        <strong>Dirección</strong>
+        <p>Calle de las Flores 42, Planta Baja<br>46001 Valencia</p>
+      </div>
+      <div class="dato">
+        <strong>Teléfono</strong>
+        <p>+34 963 15 42 87</p>
+      </div>
+      <div class="dato">
+        <strong>Reservas</strong>
+        <p>reservas@lahuerta.es<br>WhatsApp: +34 666 55 44 33</p>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    &copy; 2024 La Huerta · Restaurante Valenciano · Calle de las Flores 42, Valencia
+  </footer>
+
+  <link rel="stylesheet" href="chatbot.css">
+  <script src="chatbot.js" defer></script>
+
+</body>
+</html>
