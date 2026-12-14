@@ -13,5 +13,10 @@
     "pregunta": "dime el menor precio",
     "respuesta": "El artículo con el precio más bajo en nuestra carta es el **Pan con tomate**, por un valor de **4,50 €**.",
     "timestamp": "2026-12-10T13:42:53.219262"
+  },
+  {
+    "pregunta": "dime el menor precio",
+    "respuesta": "El precio más bajo en nuestra carta es de 4,50 €, que corresponde al **Pan con tomate**.",
+    "timestamp": "2026-12-14T10:13:47.036808"
   }
 ]
