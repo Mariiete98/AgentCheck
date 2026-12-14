@@ -1,0 +1,13 @@
+name: Encargo para los agentes
+description: Envía un encargo o consulta para que los agentes lo procesen.
+labels:
+  - para-agentes
+body:
+  - type: textarea
+    id: mensaje
+    attributes:
+      label: Mensaje del cliente
+      description: Escribe aquí el mensaje o encargo que quieres que procesen los agentes.
+      placeholder: "Ej: Quiero reservar una mesa para 4 personas el sábado a las 21:00."
+    validations:
+      required: true
