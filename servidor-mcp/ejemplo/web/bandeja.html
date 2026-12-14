@@ -1,0 +1,154 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta http-equiv="refresh" content="3"><title>AgentCheck - Solicitudes</title><style>
+:root {
+    --tinta: #20283d;
+    --fondo: #f3f5fa;
+    --presupuesto: #d8f3dc;
+    --duda: #fff1b8;
+    --colaboracion: #e4d9ff;
+    --spam: #ffd9d9;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font: 16px/1.45 system-ui, sans-serif;
+    color: var(--tinta);
+    background: var(--fondo);
+}
+
+h1 {
+    margin: 0;
+    padding: 1.2rem 1rem .4rem;
+    font-size: 1.7rem;
+    text-align: center;
+}
+
+.tablero {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1rem;
+    padding: 1rem;
+    max-width: 72rem;
+    margin: 0 auto;
+}
+
+.columna {
+    background: white;
+    border-radius: 1rem;
+    padding: .8rem;
+    min-width: 0;
+}
+
+.columna h2 {
+    margin: .1rem .2rem .8rem;
+    font-size: 1.1rem;
+}
+
+.columna h2 span {
+    background: var(--tinta);
+    color: white;
+    border-radius: 1rem;
+    padding: 0 .55rem;
+    font-size: .9rem;
+    margin-left: .3rem;
+}
+
+.tarjeta {
+    background: white;
+    border-left: .5rem solid #b9c0d4;
+    border-radius: .7rem;
+    padding: .7rem .8rem;
+    margin-bottom: .7rem;
+    box-shadow: 0 2px 6px #1d254022;
+    overflow-wrap: anywhere;
+}
+
+.tarjeta h3 {
+    margin: .3rem 0 .1rem;
+    font-size: 1rem;
+}
+
+.tarjeta p {
+    margin: 0;
+    font-size: .9rem;
+}
+
+.tarjeta .nombre {
+    opacity: .75;
+}
+
+.tarjeta .respuesta {
+    margin-top: .5rem;
+    padding: .5rem;
+    background: #f1f4fb;
+    border-radius: .5rem;
+    font-style: italic;
+}
+
+.etiqueta {
+    display: inline-block;
+    border-radius: 1rem;
+    padding: 0 .6rem;
+    font-size: .8rem;
+    font-weight: 700;
+    margin-right: .3rem;
+}
+
+.urgente {
+    background: #e63946;
+    color: white;
+}
+
+.t-presupuesto {
+    border-color: #40a35a;
+}
+
+.t-presupuesto .tipo {
+    background: var(--presupuesto);
+}
+
+.t-duda {
+    border-color: #e0b000;
+}
+
+.t-duda .tipo {
+    background: var(--duda);
+}
+
+.t-colaboracion {
+    border-color: #7a5cd6;
+}
+
+.t-colaboracion .tipo {
+    background: var(--colaboracion);
+}
+
+.t-spam {
+    border-color: #d64545;
+}
+
+.t-spam .tipo {
+    background: var(--spam);
+}
+
+.vacio {
+    opacity: .6;
+    text-align: center;
+}
+
+@media(max-width:760px) {
+    .tablero {
+        grid-template-columns: 1fr;
+    }
+}
+</style></head><body><h1>AgentCheck - Bandeja de solicitudes</h1><main class="tablero"><section class="columna"><h2>Nuevos<span>7</span></h2><article class="tarjeta "><h3>Presupuesto para evaluar nuestro chatbot</h3><p class="nombre">Restaurante El Fogon</p></article><article class="tarjeta "><h3>Consulta sobre AgentCheck</h3><p class="nombre">Hotel Las Nubes</p></article><article class="tarjeta "><h3>Nuestro chatbot inventa información</h3><p class="nombre">Restaurante La Huerta</p></article><article class="tarjeta "><h3>Solicitud de demostración</h3><p class="nombre">Tech No Logical</p></article><article class="tarjeta "><h3>Consigue miles de clientes</h3><p class="nombre">Marketing Express</p></article><article class="tarjeta "><h3>Coste de los errores detectados</h3><p class="nombre">Restaurante El Mercado</p></article><article class="tarjeta "><h3>Interés en vuestro proyecto</h3><p class="nombre">Inversores Tech</p></article></section><section class="columna"><h2>Clasificados<span>0</span></h2><p class=vacio>Nada por aquí</p></section><section class="columna"><h2>Con respuesta<span>1</span></h2><article class="tarjeta t-colaboracion"><span class="etiqueta tipo">colaboracion</span><h3>Propuesta de colaboración</h3><p class="nombre">ConsultorIA</p><p class="respuesta">Hola equipo de ConsultorIA,
+
+Muchas gracias por vuestra propuesta. Nos parece una idea muy interesante: vuestra experiencia en consultoría de IA y la capacidad de AgentCheck para evaluar chatbots con objetividad y trazabilidad encajan muy bien.
+
+Nos gustaría conoceros mejor y explorar juntos cómo podría funcionar esta colaboración. ¿Podríamos agendar una llamada corta esta semana o la siguiente?
+
+Un saludo,
+El equipo de AgentCheck</p></article></section></main></body></html>

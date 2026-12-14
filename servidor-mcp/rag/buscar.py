@@ -31,8 +31,11 @@ def rrf(listas: list[list[str]], k: int = 60) -> list[str]:
     Cada id suma 1 / (k + puesto) en cada lista donde aparece. El puesto empieza en 1.
     Devuelve los ids ordenados de más a menos puntos.
     """
-    # Pedídsela a Claude Code con este docstring y comprobad con: uv run rag/test_rrf.py
-    raise NotImplementedError("Falta rrf(): pedídsela a Claude y pasad uv run rag/test_rrf.py")
+    puntos = {}
+    for lista in listas:
+        for puesto, id_ in enumerate(lista, start=1):
+            puntos[id_] = puntos.get(id_, 0) + 1 / (k + puesto)
+    return sorted(puntos, key=puntos.get, reverse=True)
 
 
 def palabras(texto: str) -> list[str]:

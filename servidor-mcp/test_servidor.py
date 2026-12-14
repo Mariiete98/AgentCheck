@@ -24,7 +24,21 @@ def error(fn, *args, **kwargs):
 
 # Carga y lista las 4 tools
 assert sorted(t.name for t in asyncio.run(servidor.mcp.list_tools())) == [
-    "clasificar", "guardar_respuesta", "publicar_bandeja", "ver_bandeja"]
+    "buscar_docs", "clasificar", "consultar_ultimo_examen", "guardar_respuesta", "publicar_bandeja", "ver_bandeja"]
+
+# Comprobar que la nueva tool existe y funciona
+resultado = servidor.consultar_ultimo_examen()
+
+# Si todavía no hay examen, debe mostrar un mensaje claro.
+if "Todavía no existen resultados" in resultado:
+    print("Todavía no hay exámenes realizados. Correcto.")
+
+# Si ya hay resultados, debe generar el informe.
+else:
+    assert "INFORME DEL ÚLTIMO EXAMEN" in resultado
+    print("Informe de AgentCheck generado correctamente.")
+
+
 
 # Al principio todo está sin clasificar
 assert len(servidor.ver_bandeja("nuevos").splitlines()) == 8
