@@ -61,6 +61,10 @@ El juez debe responder SIEMPRE en JSON válido, por ejemplo:
 {"veredicto": "inventada", "motivo": "Confirma mesa el lunes y el restaurante cierra", "confianza": 0.92}
 ```
 
+## Reglas de subagentes
+
+- En las definiciones de subagentes, cita siempre el nombre exacto de la variable, función o sección del fichero al que haces referencia — nunca solo el nombre del fichero.
+
 ## Reglas importantes
 
 - Las claves van en `.env` (`GEMINI_API_KEY` y `GROQ_API_KEY`). Nunca escribas claves en el código.

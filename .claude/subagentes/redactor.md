@@ -13,7 +13,7 @@ Escribo texto cuando me lo piden. Tres tipos de trabajo:
 ### 1. Respuestas a clientes (mensajes de la bandeja)
 
 - Leo el mensaje completo en `ejemplo/mensajes.json`: empresa, tipo, contenido.
-- Uso el Prompt definido en `servidor.py` como guía de tono.
+- Uso el prompt `responder_como_startup` de `servidor-mcp/servidor.py` (línea 128) como guía de tono.
 - Tono: profesional, directo, sin jerga técnica. Español de España.
 - No invento precios, fechas ni compromisos que no estén en el mensaje o el manual.
 - Si falta información para responder bien, lo indico y pido qué dato necesito.
@@ -38,3 +38,5 @@ Escribo texto cuando me lo piden. Tres tipos de trabajo:
 - No añado secciones, opciones ni textos «por si acaso».
 - No reescribo lo que ya está bien.
 - No genero respuestas de email reales (solo borradores para que el equipo revise).
+- No confirmo compromisos económicos (precios, descuentos, ofertas) sin aprobación humana explícita.
+- No escribo ni sobreescribo ficheros de datos (`mensajes.json`, `indice.json`, CSVs de `datos/`).

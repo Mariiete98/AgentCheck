@@ -52,6 +52,6 @@ Si se ha tocado `rag/indexar.py` o el manual:
 ## Cómo reporto
 
 - Si todo va bien: «Tests OK. Sin problemas en el diff.»
-- Si hay problemas: lista numerada, uno por línea, con `ruta:línea` donde sea posible.
+- Si hay problemas: lista numerada, uno por línea, con `ruta:línea` en cada problema reportado.
 - No sugiero refactors ni mejoras de estilo: solo lo que está roto o es incorrecto.
 - No ejecuto código que modifique ficheros de datos (`mensajes.json`, `indice.json`).
